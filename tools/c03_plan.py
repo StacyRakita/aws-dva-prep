@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the AWS plan for DVA-C03: 13 days (1 to 13 Dec 2026), exam on 14 Dec. Idempotent."""
+"""Rewrite the AWS plan for DVA-C03: 8 days (6 to 13 Dec 2026), exam on 14 Dec. Idempotent."""
 import json, os, re
 
 INDEX = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html")
@@ -25,58 +25,43 @@ def day(title, videos=(), theory=(), quiz=(), target=40, tasks="", act="", read=
 
 
 # Course: Neal Davis, "AWS Certified Developer Associate Exam Training DVA-C03" (13 sections, about 17 h).
-# Minutes marked with "≈" are estimates from the number of slides per section; sections 2 and 3 are the real durations.
+# Real durations: sections 1-6 (9 min, 60 min, 25 min, 2 h 28 min, 1 h 48 min, 59 min). Others are estimates, marked with "≈".
+# 8 days left (6-13 Dec 2026), exam on 14 Dec: sections 1-2 are already watched, section 4 and 12 are optional.
 PLAN = [
-    day("Tue 1 Dec · IAM, CLI, S3 and CloudFront",
-        [("Sections 1-2: Get started, AWS Accounts and IAM", 65), ("Section 3: AWS CLI", 25), ("Section 5: S3 and CloudFront (≈)", 80)],
-        ["iam", "cli-sdk", "s3", "cloudfront"], ["iam", "iam-adv", "cli-sdk", "s3", "cloudfront"], 24),
-    day("Wed 2 Dec · Lambda and SAM, infrastructure as code",
-        [("Section 7: AWS Lambda and AWS SAM (≈)", 110), ("Section 6: Infrastructure as Code and PaaS (≈)", 55)],
-        ["lambda", "sam", "cfn", "beanstalk"], ["lambda", "sam", "cfn", "beanstalk"], 24),
-    day("Thu 3 Dec · DynamoDB, then VPC, EC2 and ELB (watch section 4 at 2x)",
-        [("Section 8: Amazon DynamoDB (≈)", 110), ("Section 4: VPC, EC2 and ELB, at 2x (≈)", 90)],
-        ["dynamodb", "ec2", "elb-asg"], ["dynamodb", "ec2", "elb-asg", "vpc"], 24),
-    day("Fri 4 Dec · SQS, SNS, Step Functions, EventBridge, API Gateway",
-        [("Section 9: Application Integration and APIs (≈)", 115)],
-        ["messaging", "apigw", "stepfunctions"], ["messaging", "apigw", "stepfunctions"], 30),
-    day("Sat 5 Dec · Containers and CI/CD",
-        [("Section 10: Containers on ECS and EKS (≈)", 95), ("Section 11: Developer Tools, CI/CD (≈)", 75)],
-        ["ecs", "cicd", "patterns"], ["containers", "ecs", "cicd"], 24),
-    day("Sun 6 Dec · Management, security, databases",
-        [("Section 13: Management and Security (≈)", 100), ("Section 12: Databases and Analytics (≈)", 90)],
-        ["security", "cognito", "monitoring", "rds"], ["security", "cognito", "presigned", "rds", "other"], 24,
-        read=[("S3 presigned URLs: who signs, expiry, GET and PUT", 15, S3 + "using-presigned-url.html")]),
-    day("Mon 7 Dec · AI security and AI dev tools: NOT covered by the course",
-        quiz=["ai", "aidev"], target=28,
+    day("Sun 6 Dec · S3, CloudFront, CLI and CloudFormation (sections 3, 5, 6)",
+        [("Section 3: AWS CLI", 25), ("Section 5: S3 and CloudFront", 108), ("Section 6: Infrastructure as Code and PaaS", 59)],
+        ["cli-sdk", "s3", "cloudfront", "cfn", "beanstalk"], ["iam", "iam-adv", "cli-sdk", "s3", "cloudfront", "cfn"], 22),
+    day("Mon 7 Dec · Lambda, SAM and DynamoDB (sections 7, 8: the biggest topics)",
+        [("Section 7: AWS Lambda and AWS SAM (≈)", 96), ("Section 8: Amazon DynamoDB (≈)", 98)],
+        ["lambda", "sam", "dynamodb"], ["lambda", "sam", "dynamodb"], 26),
+    day("Tue 8 Dec · SQS, SNS, API Gateway, then security and monitoring (sections 9, 13)",
+        [("Section 9: Application Integration and APIs (≈)", 102), ("Section 13: Management and Security (≈)", 87)],
+        ["messaging", "apigw", "stepfunctions", "security", "cognito", "monitoring"], ["messaging", "apigw", "security", "cognito", "monitoring"], 22),
+    day("Wed 9 Dec · Containers, CI/CD and databases (sections 10, 11; section 12 only if time allows)",
+        [("Section 10: Containers on ECS and EKS (≈)", 82), ("Section 11: Developer Tools, CI/CD (≈)", 65), ("Section 12: Databases and Analytics, at 2x, optional (≈)", 80)],
+        ["ecs", "cicd", "patterns", "rds"], ["containers", "ecs", "cicd", "rds"], 22),
+    day("Thu 10 Dec · NEW in C03: AI security and AI dev tools (not in the course)",
+        quiz=["ai", "aidev"], target=26,
         read=[("Bedrock and interface VPC endpoints (AWS PrivateLink)", 10, BG + "vpc-interface-endpoints.html"),
-              ("Amazon Bedrock Guardrails: what each filter does (concepts, not setup)", 20, BG + "guardrails.html"),
+              ("Amazon Bedrock Guardrails: what each filter does (concepts, not setup)", 15, BG + "guardrails.html"),
               ("Guardrails: the prompt attack filter", 10, BG + "guardrails-prompt-attack.html"),
               ("Bedrock model invocation logging", 10, BG + "model-invocation-logging.html"),
-              ("CloudWatch Logs: mask sensitive log data", 10, "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html"),
               ("What is Amazon Bedrock AgentCore: the components", 15, AC + "what-is-bedrock-agentcore.html"),
               ("AgentCore Runtime sessions and isolation", 10, AC + "runtime-sessions.html"),
               ("Bedrock Agents: return of control", 10, BG + "agents-returncontrol.html"),
               ("Kiro specs: spec-driven development", 10, "https://kiro.dev/docs/specs/"),
               ("Kiro steering and hooks", 10, "https://kiro.dev/docs/steering/")]),
-    day("Tue 8 Dec · Monitoring, observability and testing (thin in the course)",
-        theory=["monitoring", "troubleshoot"], quiz=["monitoring", "testing", "aidev"], target=30),
-    day("Wed 9 Dec · Mock 1 (65 questions, 130 minutes)",
+    day("Fri 11 Dec · Mock 1 (65 questions, 130 minutes)",
         theory=["exam"], tasks="Sit Mock 1 in one go, without pauses. Then go through every mistake (Progress tab) and note your three weakest topics.",
         act="exam", target=0, mock="m1"),
-    day("Thu 10 Dec · Fix the Mock 1 gaps",
-        theory=["limits"], tasks="Re-watch the exam cram lectures for your three weakest topics, then Practice → Weak topics and Practice → Mistakes.",
-        act="weak", target=0),
-    day("Fri 11 Dec · The course practice test (an outside check)",
-        theory=["exam"], tasks="Sit the bonus practice test inside the Udemy course. It was not written by the same author as this app, so it is the better measure. Review every wrong answer and the exam cram lecture for that topic.",
-        target=0),
-    day("Sat 12 Dec · Mock 2 and weak topics",
-        theory=["limits"], tasks="Sit Mock 2. Then Practice → Weak topics until the weakest topics are above 75%. Mock 3 and 4 are spare papers.",
+    day("Sat 12 Dec · Fix the gaps, then Mock 2",
+        theory=["limits"], tasks="Morning: Practice → Weak topics and Practice → Mistakes for your weakest topics (about an hour), plus section 4 (VPC, EC2, ELB) at 2x if EC2 or load balancing was weak. Then sit Mock 2. If you prefer an outside check, take the course practice test instead.",
         act="exam", target=0, mock="m2"),
-    day("Sun 13 Dec · Exam cram, rest. The exam is tomorrow",
-        theory=["limits", "exam"], tasks="No new material. Read the course exam cram PDF, the due reviews, and the AI security questions you missed. Prepare your ID and sleep well.",
+    day("Sun 13 Dec · Exam cram and rest. The exam is tomorrow",
+        theory=["limits", "exam"], tasks="No new material. Read the course exam cram PDF, redo the Mistakes, and look once more at the AI security questions you missed. Prepare your ID and sleep well.",
         target=0),
 ]
-assert len(PLAN) == 13
+assert len(PLAN) == 8
 
 
 def main():
