@@ -58,7 +58,7 @@ PLAN = [
         theory=["limits"], tasks="Morning: Practice → Weak topics and Practice → Mistakes for your weakest topics (about an hour), plus section 4 (VPC, EC2, ELB) at 2x if EC2 or load balancing was weak. Then sit Mock 2. If you prefer an outside check, take the course practice test instead.",
         act="exam", target=0, mock="m2"),
     day("Sun 13 Dec · Exam cram and rest. The exam is tomorrow",
-        theory=["limits", "exam"], tasks="No new material. Read the course exam cram PDF, redo the Mistakes, and look once more at the AI security questions you missed. Prepare your ID and sleep well.",
+        theory=["limits", "exam"], tasks="No new material. Open the Cram tab: Key numbers, the glossary (hide known terms) and the If-you-see list. Read the course exam cram PDF, redo the Mistakes, and look once more at the AI security questions you missed. Prepare your ID and sleep well.",
         target=0),
 ]
 assert len(PLAN) == 8
