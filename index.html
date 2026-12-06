@@ -476,7 +476,7 @@ function renderSheet(id){
   h+='</div><button class="btn block" id="shd" style="margin-top:8px">'+(done[sh.id]?"Reviewed. Tap to undo":"Mark reviewed")+'</button>';
   if(sh.g) h+='<a class="btn block" style="margin-top:8px;text-align:center" href="guide.html?from=app&v='+VQ+'#'+esc(sh.g)+'">Full notes (long version)</a>';
   h+='<div class="row" style="margin-top:8px">'+(i>0?'<button class="btn small grow" id="shp">&larr; '+esc(D.CRAM.sheets[i-1].name)+'</button>':'')+(i<D.CRAM.sheets.length-1?'<button class="btn small grow" id="shn">'+esc(D.CRAM.sheets[i+1].name)+' &rarr;</button>':'')+'</div></div>';
-  main.innerHTML=h;
+  main.innerHTML='<div class="tipscope">'+h+'</div>';
   var q=$("#shq"); if(q) q.onclick=function(){ practiceSet(sh.name,function(x){ return sh.dom?x.d===sh.dom:(sh.qt||[]).indexOf(x.t)>=0; }); };
   var c=$("#shc"); if(c) c.onclick=function(){ var l=shuffle(cs).slice(0,20); startRun(sh.name,l.map(function(x){ return {t:"c",id:x.id}; })); };
   $("#shd").onclick=function(){ var d=crLS("cram_done",{}); if(d[sh.id]) delete d[sh.id]; else d[sh.id]=1; crSet("cram_done",d); renderSheet(id); };
@@ -681,5 +681,5 @@ window.addEventListener("beforeunload",function(){ try{ localStorage.setItem(KEY
 window.__dva={S:function(){ return S; },QBY:QBY,merge:mergeInto,dayDone:dayDone,run:function(n,it){ startRun(n,it); },exam:function(){ startExam(); },E:function(){ return E; }};
 go("home");
 })();
-</script><script>(function(){var BUILD="1796573359",B=BUILD;try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/var BUILD="(\d+)"/);if(m&&m[1]!==B&&location.search.indexOf("b="+m[1])<0){var q=location.search.replace(/^\?/,"").replace(/(^|&)b=\d+/,"").replace(/^&/,"");location.replace(location.pathname+"?"+(q?q+"&":"")+"b="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script>
-</body></html>
+</script><script>(function(){var BUILD="1796574556",B=BUILD;try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){var m=t.match(/var BUILD="(\d+)"/);if(m&&m[1]!==B&&location.search.indexOf("b="+m[1])<0){var q=location.search.replace(/^\?/,"").replace(/(^|&)b=\d+/,"").replace(/^&/,"");location.replace(location.pathname+"?"+(q?q+"&":"")+"b="+m[1]+location.hash);}}).catch(function(){});}catch(e){}})();</script>
+<script src="tips.js?v=1796574556"></script></body></html>
