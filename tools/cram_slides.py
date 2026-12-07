@@ -1,0 +1,22 @@
+# Facts that the course slides cover and the sheets did not. Added after a check against the slides (own words).
+ADD = {
+ "iam": ["**RBAC** = permissions by role/job; **ABAC** = permissions by **tags** (allow when the tag on the resource matches), scales without new policies per resource.",
+         "Require MFA for sensitive API calls with a condition such as `aws:MultiFactorAuthPresent` or `aws:MultiFactorAuthAge`."],
+ "lambda": ["Dead-letter queue for async invocations: **SQS or SNS**. Events are retried up to 2 times and discarded after 6 hours. Destinations also handle success.",
+            "Lambda behind an **ALB**: request and response body up to **1 MB**, same account and Region, no WebSockets.",
+            "**AWS Signer** (code signing): only signed, trusted packages can be deployed to a function."],
+ "dynamodb": ["One `Query` or `Scan` call returns at most **1 MB**; continue with `LastEvaluatedKey`. Parallel scan speeds up big scans but uses more capacity.",
+              "One partition handles up to **3,000 RCU and 1,000 WCU**. **Burst capacity** keeps up to 300 s of unused capacity; **adaptive capacity** helps hot partitions.",
+              "Table classes: Standard and **Standard-IA** (cheaper storage for rarely read data)."],
+ "messaging": ["FIFO throughput: **300 messages/s**, or **3,000/s with batching** (high-throughput mode gives more)."],
+ "apigw": ["Default account throttling per Region: **10,000 requests/s**, burst **5,000**; above it clients get **429**."],
+ "ecs": ["Task **placement strategies** (EC2 launch type only): **binpack** (fewest instances, saves cost), **spread** (even, e.g. across AZs, for availability), **random**.",
+         "Scaling: **Service Auto Scaling** changes the number of tasks; **Cluster Auto Scaling** (capacity provider) changes the number of EC2 instances."],
+ "cicd": ["All CodeDeploy deployments to **Lambda and ECS are blue/green**; EC2/on-premises can be in-place or blue/green."],
+ "security": ["Share an encrypted snapshot with another account: it needs `kms:Decrypt` and `kms:CreateGrant` on the key. Condition `kms:ViaService` limits a key to chosen services.",
+              "`InvalidKeyId` from Parameter Store: the KMS key is disabled. Exceeding KMS **request quotas** gives `ThrottlingException`: back off, cache data keys.",
+              "AppConfig **validators**: JSON Schema or Lambda; rollout all-at-once, linear or exponential. Config can live in AppConfig, S3 or Parameter Store."],
+ "rds": ["**MemoryDB**: Redis-compatible **durable** primary database (ElastiCache is a cache)."],
+ "other": ["Athena cost/speed: **partition** data, use compressed columnar formats (**Parquet / ORC**), select only needed columns.",
+           "Systems Manager **Run Command** (run scripts on instances), **Patch Manager**, **Automation**. Kinesis Data Analytics is now **Managed Service for Apache Flink**."],
+}
