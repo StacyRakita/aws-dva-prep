@@ -23,7 +23,7 @@ T("limits", "Key numbers", "Start here",
      ["Kinesis", "Shard 1 MB/s or 1,000 rec/s in, 2 MB/s out, retention 24 h to 365 d"], ["Step Functions", "Standard up to 1 year, Express up to 5 min, 256 KB payload"],
      ["KMS", "Encrypt API direct limit 4 KB, rotation yearly (AWS managed), key deletion wait 7 to 30 days"], ["Parameter Store", "Standard 4 KB, Advanced 8 KB; Secrets Manager 64 KB"],
      ["STS", "Session 1 h default, 15 min to 12 h; role chaining max 1 h"], ["CloudWatch", "Standard metrics 1 min (EC2 basic 5 min, detailed 1 min), high-resolution 1 s, logs retention never expire by default"],
-     ["RDS", "Backups 1 to 35 days, up to 15 Aurora replicas, up to 5 read replicas for RDS engines"], ["Cognito", "ID/access token 5 min to 1 day (default 1 h), refresh token default 30 days"],
+     ["RDS", "Backups 1 to 35 days, up to 15 read replicas (Aurora and most RDS engines; older material says 5 for RDS)"], ["Cognito", "ID/access token 5 min to 1 day (default 1 h), refresh token default 30 days"],
      ["CloudFormation", "Template body 51,200 bytes inline / 1 MB via S3, 500 resources per stack"], ["Presigned URL", "CLI default 1 h, max 7 days (with IAM user keys); expires with the session if signed by a role"],
      ["ELB", "Deregistration delay 300 s default"], ["EC2 Spot", "2-minute interruption notice"]])],
   [])
