@@ -45,9 +45,10 @@ def load_D(src):
 
 def build_content(D):
     by = {t["id"]: t for t in cram_a.TOPICS}
-    import cram_slides
-    for sid, extra in cram_slides.ADD.items():
-        by[sid]["key"] = by[sid]["key"] + [x for x in extra if x not in by[sid]["key"]]
+    import cram_slides, cram_guide
+    for mod in (cram_slides, cram_guide):
+        for sid, extra in mod.ADD.items():
+            by[sid]["key"] = by[sid]["key"] + [x for x in extra if x not in by[sid]["key"]]
     assert len(by) == len(cram_a.TOPICS), "duplicate sheet ids"
     missing = [i for i in ORDER if i not in by]
     extra = [i for i in by if i not in ORDER]
