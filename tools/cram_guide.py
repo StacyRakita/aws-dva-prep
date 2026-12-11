@@ -47,7 +47,7 @@ ADD2 = {
             "Avoid recursive code (a function that triggers itself) because it can create runaway invocations and cost. Reserved concurrency can be set up to the unreserved account concurrency minus 100."],
  "dynamodb": ["**LSI**: up to 5 per table, same partition key, different sort key, only at table creation. **GSI**: any time, different partition and sort key; strongly consistent reads are not supported on a GSI.",
               "Transactions: `TransactWriteItems` groups Put, Update, Delete and **ConditionCheck**; `TransactGetItems` for reads. Costs 2x capacity (prepare + commit). Optimistic locking uses a version attribute with a condition expression.",
-              "DAX: cluster of nodes on EC2 in your VPC; clients talk to DAX on port **8111** (DynamoDB itself 8000 locally); improves reads only, no code change beyond using the DAX client. Use ElastiCache when you need to cache other data stores or custom results.",
+              "DAX: cluster of nodes on EC2 in your VPC; clients talk to DAX on port **8111**; improves reads only, no code change beyond using the DAX client. Use ElastiCache when you need to cache other data stores or custom results.",
               "Streams view types: KEYS_ONLY, NEW_IMAGE, OLD_IMAGE, NEW_AND_OLD_IMAGES; kept 24 hours."],
  "messaging": ["SQS key attributes: DelaySeconds 0 to 900 s, ReceiveMessageWaitTimeSeconds 0 to 20 s (long polling), VisibilityTimeout 0 to 43,200 s (12 h, default 30). Extended Client Library (Java) sends big payloads via S3, up to **2 GB**. FIFO needs MessageGroupId; dedup window 5 minutes. A DLQ must be the same queue type as its source.",
                "SNS + SQS fan-out: subscribe several queues to one topic; each gets a copy."],
