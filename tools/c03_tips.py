@@ -20,7 +20,7 @@ LOGIC = r"""
   terms.sort(function(a,b){ return b.length-a.length; });
   var esc=function(s){ return s.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&"); };
   var RE=new RegExp("(^|[^A-Za-z0-9])("+terms.map(esc).join("|")+")(?![A-Za-z0-9])","gi");
-  var SKIP={CODE:1,PRE:1,A:1,BUTTON:1,SCRIPT:1,STYLE:1,INPUT:1,TEXTAREA:1,SELECT:1};
+  var SKIP={CODE:1,PRE:1,A:1,BUTTON:1,SCRIPT:1,STYLE:1,INPUT:1,TEXTAREA:1,SELECT:1,svg:1,SVG:1};
   var BLOCK=/^(LI|P|TD|TH|DIV|H1|H2|H3|H4|H5|H6|SUMMARY|LABEL)$/;
   function block(n){ while(n&&n.parentNode){ n=n.parentNode; if(n.nodeType===1&&BLOCK.test(n.tagName)) return n; } return null; }
   function skip(n){ while(n){ if(n.nodeType===1&&(SKIP[n.tagName]||(n.classList&&(n.classList.contains("tip")||n.classList.contains("notip"))))) return true; n=n.parentNode; } return false; }
